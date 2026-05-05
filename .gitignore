@@ -1,0 +1,26 @@
+# Environment variables — never commit real secrets
+.env
+.env.local
+.env.production
+backend/.env
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-error.log
+
+# Docker volumes
+postgres_data/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Editor
+.vscode/
+.idea/
+*.swp
