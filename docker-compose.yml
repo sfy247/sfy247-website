@@ -1,0 +1,41 @@
+version: '3.9'
+
+services:
+  app:
+    build: ./backend
+    container_name: sfy247_app
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+      - DATABASE_URL=postgresql://sfy247_user:sfy247pass@db:5432/sfy247_db
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./frontend:/app/frontend:ro
+    restart: unless-stopped
+
+  db:
+    image: postgres:15-alpine
+    container_name: sfy247_db
+    environment:
+      - POSTGRES_DB=sfy247_db
+      - POSTGRES_USER=sfy247_user
+      - POSTGRES_PASSWORD=sfy247pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./backend/db/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sfy247_user -d sfy247_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+    driver: local
