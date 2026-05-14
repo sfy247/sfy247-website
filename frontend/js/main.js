@@ -198,6 +198,10 @@ signupForm?.addEventListener('submit', async (e) => {
       showAlert(alertSuccess, data.message);
       signupForm.reset();
       signupForm.querySelectorAll('.error').forEach(el => el.classList.remove('error'));
+
+      if (data.checkout_url) {
+        window.location.assign(data.checkout_url);
+      }
     } else {
       const msg = data.errors ? data.errors.map(e => e.message).join(' · ') : data.message;
       showAlert(alertError, msg || 'Something went wrong. Please try again.');
