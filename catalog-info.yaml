@@ -1,0 +1,18 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: sfy247-website
+  description: SFY | Solution For You — IT services website with Node.js, PostgreSQL & Docker
+  tags:
+    - nodejs
+    - postgresql
+    - docker
+    - website
+  annotations:
+    github.com/project-slug: sfy247/sfy247-website
+    backstage.io/techdocs-ref: dir:.
+spec:
+  type: website
+  lifecycle: production
+  owner: group:sfy247-team
+  system: sfy247-platform
