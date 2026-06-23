@@ -2,6 +2,7 @@ const router = require('express').Router();
 const { body } = require('express-validator');
 const pool = require('../db/connection');
 const validate = require('../middleware/validate');
+const { createCheckoutSession } = require('../services/stripe');
 
 const PLAN_PRICES = { starter: 49.00, essential: 99.00, premium: 179.00 };
 
@@ -31,10 +32,18 @@ router.post(
         [first_name, last_name, email, phone || null, audience_type, service_type || null, plan, amount_paid, notes || null]
       );
 
+      const signup = result.rows[0];
+      const checkoutSession = await createCheckoutSession({
+        req,
+        signup,
+        customerEmail: email,
+      });
+
       res.status(201).json({
         success: true,
-        message: `Welcome to solutionforyou247, ${first_name}! We'll be in touch shortly.`,
-        data: result.rows[0],
+        message: `Welcome to solutionforyou247, ${first_name}! Redirecting you to secure checkout.`,
+        data: signup,
+        checkout_url: checkoutSession.url,
       });
     } catch (err) {
       if (err.code === '23505') {
